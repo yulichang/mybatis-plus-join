@@ -2,7 +2,9 @@ package com.github.yulichang.toolkit;
 
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.spi.CompatibleHelper;
 import com.baomidou.mybatisplus.core.toolkit.Assert;
+import com.baomidou.mybatisplus.core.toolkit.GlobalConfigUtils;
 import com.baomidou.mybatisplus.extension.toolkit.SqlHelper;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -39,7 +41,7 @@ public class SpringContentUtils {
     @SuppressWarnings({"unchecked", "deprecation"})
     public static <T> T getMapper(Class<?> clazz) {
         if (Objects.isNull(springContext)) {
-            SqlSession session = SqlHelper.sqlSession(clazz);
+            SqlSession session = CompatibleHelper.getCompatibleSet().getSqlSession(GlobalConfigUtils.currentSessionFactory(clazz));
             Assert.notNull(session, "mapper not find by class <%s>", clazz.getSimpleName());
             BaseMapper<?> mapper = SqlHelper.getMapper(clazz, session);
             Assert.notNull(mapper, "mapper not find by class <%s>", clazz.getSimpleName());

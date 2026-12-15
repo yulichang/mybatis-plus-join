@@ -207,7 +207,7 @@ public class UpdateJoinWrapper<T> extends JoinAbstractLambdaWrapper<T, UpdateJoi
     protected UpdateJoinWrapper<T> instance(Integer index, String keyWord, Class<?> joinClass, String tableName) {
         return new UpdateJoinWrapper<>(getEntity(), getEntityClass(), paramNameSeq, paramNameValuePairs,
                 new MergeSegments(), SharedString.emptyString(), SharedString.emptyString(), SharedString.emptyString(),
-                this.tableList, index, keyWord, joinClass, tableName);
+                this.tableList, index, keyWord, joinClass, tableName, checkSqlInjection);
     }
 
     public List<UpdateSet> getUpdateSet() {
@@ -223,7 +223,8 @@ public class UpdateJoinWrapper<T> extends JoinAbstractLambdaWrapper<T, UpdateJoi
     protected UpdateJoinWrapper(T entity, Class<T> entityClass, AtomicInteger paramNameSeq,
                                 Map<String, Object> paramNameValuePairs, MergeSegments mergeSegments,
                                 SharedString lastSql, SharedString sqlComment, SharedString sqlFirst,
-                                TableList tableList, Integer index, String keyWord, Class<?> joinClass, String tableName) {
+                                TableList tableList, Integer index, String keyWord, Class<?> joinClass, String tableName,
+                                Boolean checkSqlInjection) {
         super.setEntity(entity);
         super.setEntityClass(entityClass);
         this.paramNameSeq = paramNameSeq;
@@ -237,6 +238,7 @@ public class UpdateJoinWrapper<T> extends JoinAbstractLambdaWrapper<T, UpdateJoi
         this.keyWord = keyWord;
         this.joinClass = joinClass;
         this.tableName = tableName;
+        this.checkSqlInjection = checkSqlInjection;
     }
 
     @SuppressWarnings("DuplicatedCode")

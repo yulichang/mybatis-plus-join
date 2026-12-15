@@ -166,13 +166,14 @@ public abstract class JoinAbstractWrapper<T, Children extends JoinAbstractWrappe
         MPJLambdaWrapper<E> wrapper = new MPJLambdaWrapper<E>(null, clazz, SharedString.emptyString(),
                 paramNameSeq, paramNameValuePairs, new MergeSegments(), new SharedString(this.paramAlias
                 .getStringValue()), SharedString.emptyString(), SharedString.emptyString(), SharedString.emptyString(),
-                new TableList(), null, null, null, null, ifExists) {
+                new TableList(), null, null, null, null, ifExists, checkSqlInjection) {
         };
         wrapper.tableList.setAlias(st);
         wrapper.tableList.setRootClass(clazz);
         wrapper.tableList.setParent(this.tableList);
         wrapper.alias = st;
         wrapper.subTableAlias = st;
+        wrapper.checkSqlInjection = checkSqlInjection;
         return wrapper;
     }
 
@@ -180,11 +181,12 @@ public abstract class JoinAbstractWrapper<T, Children extends JoinAbstractWrappe
         MPJLambdaWrapper<E> wrapper = new MPJLambdaWrapper<E>(null, clazz, SharedString.emptyString(),
                 paramNameSeq, paramNameValuePairs, new MergeSegments(), new SharedString(this.paramAlias
                 .getStringValue()), SharedString.emptyString(), SharedString.emptyString(), SharedString.emptyString(),
-                new TableList(), null, null, null, null, ifExists) {
+                new TableList(), null, null, null, null, ifExists,checkSqlInjection) {
         };
         wrapper.tableList.setAlias(ConfigProperties.tableAlias);
         wrapper.tableList.setRootClass(clazz);
         wrapper.alias = ConfigProperties.tableAlias;
+        wrapper.checkSqlInjection = checkSqlInjection;
         return wrapper;
     }
 

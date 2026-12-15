@@ -114,7 +114,7 @@ public class MPJLambdaWrapper<T> extends JoinAbstractLambdaWrapper<T, MPJLambdaW
                                Map<String, Object> paramNameValuePairs, MergeSegments mergeSegments, SharedString paramAlias,
                                SharedString lastSql, SharedString sqlComment, SharedString sqlFirst,
                                TableList tableList, Integer index, String keyWord, Class<?> joinClass, String tableName,
-                               MBiPredicate<Object, IfExistsSqlKeyWordEnum> IfExists) {
+                               MBiPredicate<Object, IfExistsSqlKeyWordEnum> IfExists, Boolean checkSqlInjection) {
         super.setEntity(entity);
         super.setEntityClass(entityClass);
         this.paramNameSeq = paramNameSeq;
@@ -131,6 +131,7 @@ public class MPJLambdaWrapper<T> extends JoinAbstractLambdaWrapper<T, MPJLambdaW
         this.joinClass = joinClass;
         this.tableName = tableName;
         this.ifExists = IfExists;
+        this.checkSqlInjection = checkSqlInjection;
     }
 
 
@@ -391,7 +392,7 @@ public class MPJLambdaWrapper<T> extends JoinAbstractLambdaWrapper<T, MPJLambdaW
     protected MPJLambdaWrapper<T> instance(Integer index, String keyWord, Class<?> joinClass, String tableName) {
         return new MPJLambdaWrapper<>(getEntity(), getEntityClass(), null, paramNameSeq, paramNameValuePairs,
                 new MergeSegments(), this.paramAlias, SharedString.emptyString(), SharedString.emptyString(), SharedString.emptyString(),
-                this.tableList, index, keyWord, joinClass, tableName, ifExists);
+                this.tableList, index, keyWord, joinClass, tableName, ifExists, checkSqlInjection);
     }
 
     @Override

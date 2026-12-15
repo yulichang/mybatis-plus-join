@@ -49,20 +49,20 @@
   <dependency>
       <groupId>com.github.yulichang</groupId>
       <artifactId>mybatis-plus-join-boot-starter</artifactId>
-      <version>1.5.10</version>
+      <version>1.5.11</version>
   </dependency>
   ```
 - Gradle
   ```
-   implementation 'com.github.yulichang:mybatis-plus-join-boot-starter:1.5.10'
+   implementation 'com.github.yulichang:mybatis-plus-join-boot-starter:1.5.11'
   ```
   或者clone代码到本地执行 `mvn install`, 再引入以上依赖  
 
 ### 版本对应关系：
 | Mybatis-Plus-Join | Mybatis-Plus   |
 |-------------------|----------------|
-| 1.5.10            | 3.5.17+        |
-| 1.5.8             | 3.1.2 - 3.5.16 |
+| 1.5.11            | 3.5.17+        |
+| 1.5.8.1           | 3.1.2 - 3.5.16 |
 
 ### 使用
 

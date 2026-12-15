@@ -3,7 +3,10 @@ package com.github.yulichang.wrapper;
 import com.baomidou.mybatisplus.core.conditions.SharedString;
 import com.baomidou.mybatisplus.core.conditions.segments.MergeSegments;
 import com.baomidou.mybatisplus.core.metadata.TableInfo;
-import com.baomidou.mybatisplus.core.toolkit.*;
+import com.baomidou.mybatisplus.core.toolkit.Assert;
+import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
+import com.baomidou.mybatisplus.core.toolkit.ExceptionUtils;
+import com.baomidou.mybatisplus.core.toolkit.StringPool;
 import com.github.yulichang.adapter.AdapterHelper;
 import com.github.yulichang.toolkit.LogicInfoUtils;
 import com.github.yulichang.toolkit.StrUtils;
@@ -217,7 +220,7 @@ public class DeleteJoinWrapper<T> extends JoinAbstractLambdaWrapper<T, DeleteJoi
     protected DeleteJoinWrapper<T> instance(Integer index, String keyWord, Class<?> joinClass, String tableName) {
         return new DeleteJoinWrapper<>(getEntity(), getEntityClass(), paramNameSeq, paramNameValuePairs,
                 new MergeSegments(), SharedString.emptyString(), SharedString.emptyString(), SharedString.emptyString(),
-                this.tableList, index, keyWord, joinClass, tableName);
+                this.tableList, index, keyWord, joinClass, tableName, checkSqlInjection);
     }
 
     /**
@@ -226,7 +229,8 @@ public class DeleteJoinWrapper<T> extends JoinAbstractLambdaWrapper<T, DeleteJoi
     protected DeleteJoinWrapper(T entity, Class<T> entityClass, AtomicInteger paramNameSeq,
                                 Map<String, Object> paramNameValuePairs, MergeSegments mergeSegments,
                                 SharedString lastSql, SharedString sqlComment, SharedString sqlFirst,
-                                TableList tableList, Integer index, String keyWord, Class<?> joinClass, String tableName) {
+                                TableList tableList, Integer index, String keyWord, Class<?> joinClass, String tableName,
+                                Boolean checkSqlInjection) {
         super.setEntity(entity);
         super.setEntityClass(entityClass);
         this.paramNameSeq = paramNameSeq;
@@ -240,6 +244,7 @@ public class DeleteJoinWrapper<T> extends JoinAbstractLambdaWrapper<T, DeleteJoi
         this.keyWord = keyWord;
         this.joinClass = joinClass;
         this.tableName = tableName;
+        this.checkSqlInjection = checkSqlInjection;
     }
 
     @Override

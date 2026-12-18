@@ -1,8 +1,7 @@
 package com.github.yulichang.wrapper.segments;
 
-import com.github.yulichang.extension.apt.matedata.BaseColumn;
-import com.github.yulichang.extension.apt.matedata.Column;
 import com.github.yulichang.wrapper.enums.BaseFuncEnum;
+import com.github.yulichang.wrapper.matedata.Column;
 import org.apache.ibatis.type.JdbcType;
 import org.apache.ibatis.type.TypeHandler;
 
@@ -57,10 +56,6 @@ public interface Select extends Serializable {
     boolean isStr();
 
     default Column[] getColumns() {
-        return null;
-    }
-
-    default BaseColumn<?> getBaseColumn() {
         return null;
     }
 }

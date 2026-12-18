@@ -45,10 +45,5 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-core</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.github.yulichang</groupId>
-            <artifactId>mybatis-plus-join-processor</artifactId>
-            <version>${revision}</version>
-        </dependency>
     </dependencies>
 </project>

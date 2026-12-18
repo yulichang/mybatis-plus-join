@@ -1,4 +1,4 @@
-package com.github.yulichang.extension.apt.matedata;
+package com.github.yulichang.wrapper.matedata;
 
 import lombok.Getter;
 

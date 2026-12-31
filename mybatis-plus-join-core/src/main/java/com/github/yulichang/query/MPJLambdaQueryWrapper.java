@@ -59,6 +59,7 @@ public class MPJLambdaQueryWrapper<T> extends AbstractLambdaWrapper<T, MPJLambda
     /**
      * 查询的列
      */
+    @Getter
     private List<String> selectColumns = new ArrayList<>();
 
     /**

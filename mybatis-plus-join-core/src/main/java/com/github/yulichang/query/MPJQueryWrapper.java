@@ -65,6 +65,7 @@ public class MPJQueryWrapper<T> extends AbstractWrapper<T, String, MPJQueryWrapp
     /**
      * 查询的列
      */
+    @Getter
     private List<String> selectColumns = new ArrayList<>();
 
     /**

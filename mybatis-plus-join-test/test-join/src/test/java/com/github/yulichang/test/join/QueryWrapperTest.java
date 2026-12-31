@@ -11,6 +11,7 @@ import com.github.yulichang.test.join.mapper.UserTenantMapper;
 import com.github.yulichang.test.util.Reset;
 import com.github.yulichang.test.util.ThreadLocalUtils;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -139,6 +140,16 @@ class QueryWrapperTest {
         List<UserTenantDO> userDO = userTenantMapper.selectJoinList(UserTenantDO.class, wrapper.lambda());
         System.out.println(wrapper.getAlias());
         System.out.println(userDO);
+    }
+
+    @Test
+    void testSelectColumns() {
+        MPJQueryWrapper<UserTenantDO> wrapper = new MPJQueryWrapper<UserTenantDO>()
+                .select("t.id", "t.user_id");
+        Assertions.assertEquals(2, wrapper.getSelectColumns().size());
+        Assertions.assertTrue(wrapper.getSelectColumns().contains("t.id"));
+        Assertions.assertTrue(wrapper.getSelectColumns().contains("t.user_id"));
+        Assertions.assertSame(wrapper.getSelectColumns(), wrapper.lambda().getSelectColumns());
     }
 
 }
